@@ -70,14 +70,45 @@ USA_map
 [Question 4]
 
 ```{r}
-USA_map %>%
-  geom_segment(data=final_table, mapping = aes(x = origin, y = dest, xend = origin, yend = dest, alpha = n.x), arrow = NULL, lineend = butt, na.rm = FALSE)
+airport_routes <- USA_map +
+  geom_segment(
+    data = final_table, 
+    mapping = aes(
+      x = origin.long, 
+      y = origin.lat, 
+      xend = dest.long, 
+      yend = dest.lat, 
+      alpha = n.x
+    ))+coord_fixed(1.3)+
+  labs(
+    title="Flights in the United States",
+    alpha="Flights"
+  ) +
+  theme_minimal()
 
-geom_segment(mapping = NULL, data = NULL, stat = "identity",
-  position = "identity", ..., arrow = NULL, arrow.fill = NULL,
-  lineend = "butt", linejoin = "round", na.rm = FALSE, show.legend = NA,
-  inherit.aes = TRUE)
-
-geom_segment(aes(x = x1, y = y1, xend = x2, yend = y2, colour = "segment"), data = df)
+airport_routes
 ```
+[Question 4]
 
+```{r}
+new_final_table <- final_table %>%
+  filter( dest.long > -125, dest.long < -66,
+     dest.lat > 24 ,dest.lat < 50)
+
+USA_map +
+  geom_segment(
+    data = new_final_table, 
+    mapping = aes(
+      x = origin.long, 
+      y = origin.lat, 
+      xend = dest.long, 
+      yend = dest.lat, 
+      alpha = n.x
+    ))+
+  labs(
+    title = "Flight Paths Continental US Only",
+    alpha = "Flights"
+  ) +
+  theme_minimal()
+```
+[Question 5]
